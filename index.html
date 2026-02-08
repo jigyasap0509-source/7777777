@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mishra Ji</title>
+    <style>
+        :root {
+            --dahlia-pink: #e66b8b;
+            --soft-cream: #fff9f5;
+            --deep-rose: #9c2c46;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background-color: var(--soft-cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Page Transitions */
+        .hidden { display: none !important; }
+
+        h1 { color: var(--deep-rose); font-size: 1.8rem; }
+        p { line-height: 1.6; color: #444; font-size: 1.1rem; }
+
+        .btn {
+            background-color: var(--dahlia-pink);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--deep-rose);
+            transform: scale(1.05);
+        }
+
+        /* Letter Styling */
+        .letter-content {
+            border: 2px solid var(--dahlia-pink);
+            padding: 20px;
+            background: #fffcfd;
+            border-style: double;
+            position: relative;
+        }
+
+        /* Animated Dahlias */
+        .dahlia {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container">
+        <h1>Hey Genius...</h1>
+        <p>There is something I’ve been wanting to say.</p>
+        <button class="btn" onclick="showPage2()">Open to know</button>
+    </div>
+
+    <div id="page2" class="container hidden">
+        <div class="letter-content">
+            <p>I love living in a world where every love song reminds me of you... where every love scene becomes a fantasy of us.</p>
+            <p>And I know you and me are already <i>us</i>... but I'd rather ask...</p>
+            <h2 style="color: var(--deep-rose);">Will you be mine... forever?</h2>
+            <p>So <b>Mishra ji</b>,<br>Haan ki haan?</p>
+            
+            <div style="margin-top: 20px;">
+                <button class="btn" onclick="celebrate()">Haan!</button>
+                <button class="btn" onclick="celebrate()">Bilkul Haan!</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage2() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+            createFlowers();
+        }
+
+        function createFlowers() {
+            const flowers = ['🌸', '🌺', '🌼', '💮'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const f = document.createElement('div');
+                    f.className = 'dahlia';
+                    f.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                    f.style.left = Math.random() * 100 + 'vw';
+                    f.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                    document.body.appendChild(f);
+                }, i * 300);
+            }
+        }
+
+        function celebrate() {
+            alert("Best decision ever, Mishra ji! ❤️");
+            for(let i=0; i<50; i++) { createFlowers(); }
+        }
+    </script>
+</body>
+</html>
